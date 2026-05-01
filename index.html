@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LevelUp Academy</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-secondary: #121933;
+      --card: rgba(255, 255, 255, 0.06);
+      --text: #f5f7ff;
+      --muted: #b5bdd6;
+      --primary: #6d5dfc;
+      --secondary: #00d4ff;
+      --accent: #ff4ecd;
+      --success: #22c55e;
+      --border: rgba(255, 255, 255, 0.12);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --radius: 18px;
+      --max-width: 1200px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(109, 93, 252, 0.15), transparent 30%),
+        radial-gradient(circle at top right, rgba(0, 212, 255, 0.12), transparent 30%),
+        linear-gradient(180deg, #0b1020, #0d1328 40%, #0a0f1f);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 90%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 16, 32, 0.7);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, var(--secondary), var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      transition: 0.3s;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: white;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      transition: 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: white;
+      box-shadow: 0 10px 25px rgba(109, 93, 252, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 30px rgba(109, 93, 252, 0.45);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.08);
+    }
+
+    /* HERO */
+    .hero {
+      padding: 90px 0 60px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--secondary);
+      background: rgba(255,255,255,0.04);
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+
+    .hero h1 {
+      font-size: 3.4rem;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--secondary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin-bottom: 28px;
+      max-width: 600px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.03));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(109,93,252,0.35), transparent 70%);
+      top: -60px;
+      right: -60px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .stat-box {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      padding: 18px;
+      border-radius: 14px;
+    }
+
+    .stat-box h3 {
+      font-size: 1.6rem;
+      color: var(--secondary);
+      margin-bottom: 4px;
+    }
+
+    .stat-box p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* GENERAL SECTIONS */
+    section {
+      padding: 80px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-header span {
+      color: var(--secondary);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.9rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.4rem;
+      margin: 10px 0 14px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* FEATURES */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 26px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255,255,255,0.22);
+    }
+
+    .icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, rgba(109,93,252,0.2), rgba(0,212,255,0.2));
+      border: 1px solid var(--border);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 1.25rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* PRACTICE SECTION */
+    .practice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .practice-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .practice-box ul {
+      margin-top: 16px;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .practice-box li {
+      margin-bottom: 10px;
+    }
+
+    /* FAQ */
+    .faq {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 14px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: transparent;
+      color: white;
+      border: none;
+      text-align: left;
+      padding: 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+      color: var(--muted);
+      padding: 0 20px;
+    }
+
+    .faq-answer p {
+      padding-bottom: 20px;
+    }
+
+    /* CTA */
+    .cta {
+      text-align: center;
+      background: linear-gradient(135deg, rgba(109,93,252,0.2), rgba(0,212,255,0.15));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 50px 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .cta h2 {
+      font-size: 2.2rem;
+      margin-bottom: 15px;
+    }
+
+    .cta p {
+      color: var(--muted);
+      max-width: 700px;
+      margin: 0 auto 24px;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* BACK TO TOP */
+    #backToTop {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      width: 50px;
+      height: 50px;
+      border: none;
+      border-radius: 50%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: white;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      display: none;
+      font-size: 1.2rem;
+      z-index: 999;
+    }
+
+    /* REVEAL ANIMATION */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .cards-grid,
+      .practice-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 72px;
+        right: 5%;
+        background: rgba(18, 25, 51, 0.95);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        flex-direction: column;
+        width: 220px;
+        padding: 20px;
+        display: none;
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding-top: 60px;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .section-header h2 {
+        font-size: 1.8rem;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container nav-content">
+      <div class="logo">LevelUp Academy</div>
+      <div class="menu-toggle" id="menuToggle">☰</div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#areas">Áreas</a></li>
+        <li><a href="#funcoes">Funções</a></li>
+        <li><a href="#pratica">Prática</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <div class="hero-badge">Aprenda programação, inglês e jogos em um só lugar</div>
+        <h1>Transforme estudo em <span>evolução real</span></h1>
+        <p>
+          A LevelUp Academy é uma plataforma criada para explicar cada área do site,
+          orientar o usuário e mostrar como praticar mais em programação, inglês e jogos
+          de forma organizada, moderna e motivadora.
+        </p>
+        <div class="hero-actions">
+          <a href="#areas" class="btn btn-primary">Explorar áreas</a>
+          <a href="#pratica" class="btn btn-outline">Como praticar</a>
+        </div>
+      </div>
+
+      <div class="hero-card reveal">
+        <h2 style="margin-bottom: 10px;">Seu painel de evolução</h2>
+        <p style="color: var(--muted);">
+          Use a plataforma para estudar teoria, praticar exercícios, melhorar seu inglês
+          e desenvolver habilidades estratégicas com jogos.
+        </p>
+
+        <div class="stats">
+          <div class="stat-box">
+            <h3>3 áreas</h3>
+            <p>Programação, inglês e jogos</p>
+          </div>
+          <div class="stat-box">
+            <h3>+Prática</h3>
+            <p>Exercícios, desafios e rotina</p>
+          </div>
+          <div class="stat-box">
+            <h3>100%</h3>
+            <p>Interface simples e intuitiva</p>
+          </div>
+          <div class="stat-box">
+            <h3>Foco</h3>
+            <p>Aprender fazendo todos os dias</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="sobre">
+    <div class="container">
+      <div class="section-header reveal">
+        <span>Sobre a plataforma</span>
+        <h2>O que este website faz?</h2>
+        <p>
+          Este website foi criado para apresentar conteúdos, explicar o papel de cada seção
+          e orientar o usuário sobre como estudar e praticar mais. A ideia é unir aprendizado
+          técnico, desenvolvimento pessoal e diversão em uma única experiência digital.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="areas">
+    <div class="container">
+      <div class="section-header reveal">
+        <span>Áreas principais</span>
+        <h2>Aprenda em três frentes</h2>
+        <p>
+          Cada área da plataforma foi pensada para desenvolver uma habilidade diferente:
+          raciocínio lógico com programação, comunicação com inglês e estratégia com jogos.
+        </p>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card reveal">
+          <div class="icon">💻</div>
+          <h3>Programação</h3>
+          <p>
+            Aqui o usuário aprende lógica, estrutura de código, HTML, CSS, JavaScript
+            e outras bases importantes para criar projetos e evoluir como desenvolvedor.
+          </p>
+        </div>
+
+        <div class="card reveal">
+          <div class="icon">🇺🇸</div>
+          <h3>Inglês</h3>
+          <p>
+            Essa área ajuda a melhorar vocabulário, leitura, escuta e prática de frases
+            úteis para tecnologia, estudos, jogos e comunicação no dia a dia.
+          </p>
+        </div>
+
+        <div class="card reveal">
+          <div class="icon">🎮</div>
+          <h3>Jogos</h3>
+          <p>
+            A seção de jogos estimula atenção, estratégia, tomada de decisão e prática
+            constante. Também pode ser usada para tornar o aprendizado mais leve e divertido.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="funcoes">
+    <div class="container">
+      <div class="section-header reveal">
+        <span>Funcionalidades</span>
+        <h2>O que cada parte do site faz</h2>
+        <p>
+          A plataforma é dividida para que o usuário entenda rapidamente onde estudar,
+          onde praticar, como acompanhar sua evolução e como aproveitar melhor cada recurso.
+        </p>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card reveal">
+          <div class="icon">🏠</div>
+          <h3>Página inicial</h3>
+          <p>
+            Apresenta o objetivo da plataforma, mostra os principais benefícios e orienta
+            o usuário sobre por onde começar.
+          </p>
+        </div>
+
+        <div class="card reveal">
+          <div class="icon">📚</div>
+          <h3>Área de conteúdos</h3>
+          <p>
+            Reúne materiais explicativos, exemplos, conceitos e fundamentos para estudo
+            em programação, inglês e jogos.
+          </p>
+        </div>
+
+        <div class="card reveal">
+          <div class="icon">🧠</div>
+          <h3>Área de prática</h3>
+          <p>
+            Permite aplicar o que foi aprendido com exercícios, desafios e tarefas que
+            reforçam o conhecimento.
+          </p>
+        </div>
+
+        <div class="card reveal">
+          <div class="icon">🧭</div>
+          <h3>Menu de navegação</h3>
+          <p>
+            Organiza o acesso a todas as seções do website e facilita a experiência do usuário
+            em qualquer dispositivo.
+          </p>
+        </div>
+
+        <div class="card reveal">
+          <div class="icon">🚀</div>
+          <h3>Botões de ação</h3>
+          <p>
+            Guiam o usuário para estudar, praticar, explorar conteúdos e seguir para as
+            áreas mais importantes da plataforma.
+          </p>
+        </div>
+
+        <div class="card reveal">
+          <div class="icon">📈</div>
+          <h3>Evolução contínua</h3>
+          <p>
+            A ideia do site é incentivar consistência. Quanto mais o usuário pratica,
+            mais rápido percebe melhoria em suas habilidades.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pratica">
+    <div class="container">
+      <div class="section-header reveal">
+        <span>Prática diária</span>
+        <h2>Como praticar mais com este website</h2>
+        <p>
+          A melhor forma de evoluir é usar a plataforma com frequência, criando uma rotina
+          simples e equilibrada entre teoria, prática e revisão.
+        </p>
+      </div>
+
+      <div class="practice-grid">
+        <div class="practice-box reveal">
+          <h3>Rotina para programação</h3>
+          <ul>
+            <li>Leia um conteúdo curto por dia.</li>
+            <li>Copie e edite códigos para entender a estrutura.</li>
+            <li>Crie mini projetos, como páginas simples e botões interativos.</li>
+            <li>Revise erros e tente melhorar o código aos poucos.</li>
+          </ul>
+        </div>
+
+        <div class="practice-box reveal">
+          <h3>Rotina para inglês</h3>
+          <ul>
+            <li>Aprenda 5 palavras novas por dia.</li>
+            <li>Leia frases curtas e tente traduzir sozinho.</li>
+            <li>Pratique termos usados em programação e jogos.</li>
+            <li>Ouça palavras e repita para melhorar pronúncia.</li>
+          </ul>
+        </div>
+
+        <div class="practice-box reveal">
+          <h3>Rotina para jogos</h3>
+          <ul>
+            <li>Use jogos para treinar foco, memória e estratégia.</li>
+            <li>Observe padrões e tome decisões com mais atenção.</li>
+            <li>Analise seus erros para melhorar na próxima tentativa.</li>
+            <li>Transforme a diversão em aprendizado constante.</li>
+          </ul>
+        </div>
+
+        <div class="practice-box reveal">
+          <h3>Plano simples de estudo</h3>
+          <ul>
+            <li>10 min de leitura ou revisão.</li>
+            <li>15 min de prática ativa.</li>
+            <li>10 min para testar o que aprendeu.</li>
+            <li>5 min para anotar evolução e dificuldades.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-header reveal">
+        <span>Perguntas frequentes</span>
+        <h2>Dúvidas comuns</h2>
+        <p>
+          Esta seção ajuda o usuário a entender melhor como aproveitar a plataforma e como
+          criar uma rotina de evolução.
+        </p>
+      </div>
+
+      <div class="faq">
+        <div class="faq-item reveal">
+          <button class="faq-question">
+            Este site é para iniciantes?
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Sim. A plataforma foi pensada para iniciantes e também para pessoas que querem
+              organizar melhor seus estudos em programação, inglês e jogos.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question">
+            Como posso praticar programação aqui?
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Você pode estudar conceitos, testar códigos, criar pequenas páginas e repetir
+              exercícios até ganhar mais confiança no desenvolvimento web.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question">
+            O inglês realmente ajuda em programação e jogos?
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Sim. Muito conteúdo técnico, documentação, comandos, interfaces e comunidades
+              usam inglês, então praticar esse idioma ajuda bastante.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-question">
+            Como os jogos entram no aprendizado?
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Jogos ajudam a desenvolver estratégia, foco, lógica e persistência. Além disso,
+              podem tornar o processo de aprendizagem mais leve e motivador.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="cta reveal">
+        <h2>Comece sua evolução hoje</h2>
+        <p>
+          Explore o website, descubra o que cada seção faz e pratique todos os dias.
+          Pequenos passos constantes geram grandes resultados.
+        </p>
+        <a href="#sobre" class="btn btn-primary">Quero começar</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2025 LevelUp Academy — Plataforma de aprendizado em programação, inglês e jogos.</p>
+    </div>
+  </footer>
+
+  <button id="backToTop">↑</button>
+
+  <script>
+    // Menu mobile
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("show");
+    });
+
+    // Fechar menu ao clicar em um link
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+      });
+    });
+
+    // FAQ
+    const faqQuestions = document.querySelectorAll(".faq-question");
+
+    faqQuestions.forEach(button => {
+      button.addEventListener("click", () => {
+        const answer = button.nextElementSibling;
+        const icon = button.querySelector("span");
+
+        if (answer.style.maxHeight) {
+          answer.style.maxHeight = null;
+          icon.textContent = "+";
+        } else {
+          document.querySelectorAll(".faq-answer").forEach(item => {
+            item.style.maxHeight = null;
+          });
+          document.querySelectorAll(".faq-question span").forEach(item => {
+            item.textContent = "+";
+          });
+
+          answer.style.maxHeight = answer.scrollHeight + "px";
+          icon.textContent = "–";
+        }
+      });
+    });
+
+    // Botão voltar ao topo
+    const backToTop = document.getElementById("backToTop");
+
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 300) {
+        backToTop.style.display = "block";
+      } else {
+        backToTop.style.display = "none";
+      }
+    });
+
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+
+    // Animação ao rolar
+    const reveals = document.querySelectorAll(".reveal");
+
+    function revealOnScroll() {
+      const windowHeight = window.innerHeight;
+
+      reveals.forEach(element => {
+        const elementTop = element.getBoundingClientRect().top;
+        const visiblePoint = 100;
+
+        if (elementTop < windowHeight - visiblePoint) {
+          element.classList.add("active");
+        }
+      });
+    }
+
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+  </script>
+</body>
+</html>
